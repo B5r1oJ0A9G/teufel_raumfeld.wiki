@@ -28,6 +28,13 @@ After the configuration is completed, device entities are created for all speake
 
 The general usage of a media_player entity is described in the documentation of the [Media Player integration](https://next.home-assistant.io/integrations/media_player/). It can also be used with compatible frontend cards like the [Media Control Card](https://www.home-assistant.io/lovelace/media-control/).
 
+# Services
+
+- teufel_raumfeld.snapshot, to remember media, position, volume and mute status for later restore.
+- teufel_raumfeld.restore, restore the state of the last snapshot.
+- teufel_raumfeld.group, to create a new speaker group.
+- teufel_raumfeld.abs_volume_set, to the volume of all rooms in a speaker group to the same level.
+
 # Screenshots
 
 ## Configuration
