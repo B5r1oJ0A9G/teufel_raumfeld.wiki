@@ -34,6 +34,7 @@ The general usage of a media_player entity is described in the documentation of 
 - teufel_raumfeld.restore, restore the state of the last snapshot.
 - teufel_raumfeld.group, to create a new speaker group.
 - teufel_raumfeld.abs_volume_set, to the volume of all rooms in a speaker group to the same level.
+- teufel_raumfeld.set_power_state, to put speakers of a room into automatic/manual stand-by or to awaken them from stand-by.
 
 # Screenshots
 
