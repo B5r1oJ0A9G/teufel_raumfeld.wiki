@@ -74,5 +74,7 @@ The general usage of a media_player entity is described in the documentation of 
 
 ### Media Browser
 
+[[/images/screenshots/media_player_media_browser-6b58494.png|media_player_media_browser-6b58494.png]]
+
 [[/images/screenshots/media_player_media_browser.png|media_player_media_browser.png]]
 
