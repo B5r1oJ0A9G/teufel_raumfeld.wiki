@@ -28,6 +28,18 @@ After the configuration is completed, device entities are created for all speake
 
 The general usage of a media_player entity is described in the documentation of the [Media Player integration](https://next.home-assistant.io/integrations/media_player/). It can also be used with compatible frontend cards like the [Media Control Card](https://www.home-assistant.io/lovelace/media-control/).
 
+# Debugging information
+The integration writes several helpful pieces of information with the `debug` log level. This loglevel can be set for `tefufel_raumfeld` in the file [`configuration.yml`](https://www.home-assistant.io/docs/configuration/) as follows:
+
+```yaml
+logger:
+  default: warn
+  logs:
+    custom_components.teufel_raumfeld: debug
+```
+
+Activating the `debug` log level for `teufel_raumfeld` causes the same level is set for `hassfeld`.
+
 # Services
 
 - teufel_raumfeld.snapshot, to remember media, position, volume and mute status for later restore.
@@ -36,6 +48,58 @@ The general usage of a media_player entity is described in the documentation of 
 - teufel_raumfeld.abs_volume_set, to the volume of all rooms in a speaker group to the same level.
 - teufel_raumfeld.set_power_state, to put speakers of a room into automatic/manual stand-by or to awaken them from stand-by.
 - teufel_raumfeld.play_sound, to play the system sound "Success" or "Failure", resp. mixing it into the currently played media.
+
+## Examples
+
+### Script to play a Radio station
+
+```yaml
+alias: Play Radio Bob
+sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: >-
+        dlna-playsingle://uuid%3A26cf0c06-7bef-4f45-9d1e-6f5e87b37c3a?sid=urn%3Aupnp-org%3AserviceId%3AContentDirectory&iid=0%2FRadioTime%2FLocalRadio%2FAllLocations%2Fl-r101217%2Fl-r100346%2Fl-r101414%2Fs-s96189
+      media_content_type: object.item.audioItem.audioBroadcast.radio
+    target:
+      entity_id: media_player.room_bathroom
+mode: single
+```
+
+The information for `media_content_id` can be grabbed from the log. The log-level of `teufel_raumfedl` has to be set to `debug`.
+```
+2021-05-26 23:56:09 DEBUG (MainThread) [custom_components.teufel_raumfeld] media_player.py->async_play_media: self._rooms=['Bathroom'], play_uri=dlna-playsingle://uuid%3A26cf0c06-7bef-4f45-9d1e-6f5e87b37c3a?sid=urn%3Aupnp-org%3AserviceId%3AContentDirectory&iid=0%2FRadioTime%2FLocalRadio%2FAllLocations%2Fl-r101217%2Fl-r100346%2Fl-r101414%2Fs-s96189
+```
+The `media_content_type` must be one of the [supported media types](https://github.com/B5r1oJ0A9G/teufel_raumfeld/blob/d6a717899cdf743c27ad963021c58da374fafc8a/custom_components/teufel_raumfeld/media_player.py#L99-L107). Which one to chose depends on the uri to play (`media_content_id`). For example:
+
+```python
+MEDIA_TYPE_MUSIC = "music"
+UPNP_CLASS_ALBUM = "object.container.album.musicAlbum"
+UPNP_CLASS_TRACK = "object.item.audioItem.musicTrack"
+UPNP_CLASS_RADIO = "object.item.audioItem.audioBroadcast.radio"
+UPNP_CLASS_PLAYLIST_CONTAINER = "object.container.playlistContainer"
+UPNP_CLASS_PODCAST_EPISODE = "object.item.audioItem.podcastEpisode"
+UPNP_CLASS_LINE_IN = "object.item.audioItem.audioBroadcast.lineIn"
+```
+
+## Script to level volume
+
+First the volume of all speakers in a speaker group is set to 30% and then the volume of the Kitchen speaker is set to 20%.
+
+```yaml
+alias: Reset volume of Living room, Dining & Kitchen speakers
+sequence:
+  - service: teufel_raumfeld.abs_volume_set
+    data:
+      volume_level: 0.3
+    entity_id: media_player.group_dining_kitchen_livingroom
+  - service: teufel_raumfeld.abs_volume_set
+    data:
+      volume_level: 0.2
+      rooms: Kitchen
+    entity_id: media_player.group_dining_kitchen_livingroom
+mode: single
+```
 
 # Screenshots
 
