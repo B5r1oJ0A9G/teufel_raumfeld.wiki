@@ -49,9 +49,9 @@ Activating the `debug` log level for `teufel_raumfeld` causes the same level is 
 - teufel_raumfeld.set_power_state, to put speakers of a room into automatic/manual stand-by or to awaken them from stand-by.
 - teufel_raumfeld.play_sound, to play the system sound "Success" or "Failure", resp. mixing it into the currently played media.
 
-## Examples
+# Examples
 
-### Script to play a Radio station
+## Script to play a Radio station
 
 ```yaml
 alias: Play Radio Bob
@@ -99,6 +99,31 @@ sequence:
       rooms: Kitchen
     entity_id: media_player.group_dining_kitchen_livingroom
 mode: single
+```
+
+## Media Player Card
+
+This card includes a button running a script to set the volume of all rooms to a normal level.
+
+[[/images/screenshots/media_player_card_button.png|media_player_card_button.png]]
+
+```yml
+type: vertical-stack
+cards:
+  - type: media-control
+    entity: >-
+      media_player.group_bathroom_top_floor_bathroom_first_floor_craftroom_kids_room_kitchen_bedroom_playroom_workshop_living_room
+  - type: button
+    tap_action:
+      action: call-service
+      service: script.reset_volume_group_all
+      service_data:
+        entity_id: >-
+          media_player.group_bathroom_top_floor_bathroom_first_floor_craftroom_kids_room_kitchen_bedroom_playroom_workshop_living_room
+    entity: ''
+    name: Reset volume
+    icon: mdi:volume-low
+    icon_height: 32px
 ```
 
 # Screenshots
