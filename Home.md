@@ -82,6 +82,8 @@ UPNP_CLASS_PODCAST_EPISODE = "object.item.audioItem.podcastEpisode"
 UPNP_CLASS_LINE_IN = "object.item.audioItem.audioBroadcast.lineIn"
 ```
 
+The `UPNP_CLASS_*` media content types refer to DLNA containers. The `MEDIA_TYPE_MUSIC`can be used to pass a plain "http://" or "https://" URI to a media file via `media_content_id`.
+
 ## Script to level volume
 
 First the volume of all speakers in a speaker group is set to 30% and then the volume of the Kitchen speaker is set to 20%.
