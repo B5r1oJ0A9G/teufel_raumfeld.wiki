@@ -49,6 +49,8 @@ Activating the `debug` log level for `teufel_raumfeld` causes the same level is 
 - teufel_raumfeld.set_power_state, to put speakers of a room into automatic/manual stand-by or to awaken them from stand-by.
 - teufel_raumfeld.play_sound, to play the system sound "Success" or "Failure", resp. mixing it into the currently played media.
 
+See also: https://github.com/B5r1oJ0A9G/teufel_raumfeld/blob/master/custom_components/teufel_raumfeld/services.yaml
+
 # Examples
 
 ## Script to play a Radio station
