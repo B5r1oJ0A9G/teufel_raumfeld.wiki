@@ -29,7 +29,7 @@ After the configuration is completed, device entities are created for all speake
 The general usage of a media_player entity is described in the documentation of the [Media Player integration](https://next.home-assistant.io/integrations/media_player/). It can also be used with compatible frontend cards like the [Media Control Card](https://www.home-assistant.io/lovelace/media-control/).
 
 # Debugging information
-The integration writes several helpful pieces of information with the `debug` log level. This loglevel can be set for `tefufel_raumfeld` in the file [`configuration.yml`](https://www.home-assistant.io/docs/configuration/) as follows:
+The integration writes several helpful pieces of information with the `debug` log level. This loglevel can be set for `teufel_raumfeld` in the file [`configuration.yml`](https://www.home-assistant.io/docs/configuration/) as follows:
 
 ```yaml
 logger:
@@ -68,7 +68,7 @@ sequence:
 mode: single
 ```
 
-The information for `media_content_id` can be grabbed from the log. The log-level of `teufel_raumfedl` has to be set to `debug`.
+The information for `media_content_id` can be grabbed from the log. The log-level of `teufel_raumfeld` has to be set to `debug`.
 ```
 2021-05-26 23:56:09 DEBUG (MainThread) [custom_components.teufel_raumfeld] media_player.py->async_play_media: self._rooms=['Bathroom'], play_uri=dlna-playsingle://uuid%3A26cf0c06-7bef-4f45-9d1e-6f5e87b37c3a?sid=urn%3Aupnp-org%3AserviceId%3AContentDirectory&iid=0%2FRadioTime%2FLocalRadio%2FAllLocations%2Fl-r101217%2Fl-r100346%2Fl-r101414%2Fs-s96189
 ```
