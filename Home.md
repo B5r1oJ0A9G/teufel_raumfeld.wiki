@@ -50,6 +50,7 @@ Activating the `debug` log level for `teufel_raumfeld` causes the same level is 
 - teufel_raumfeld.play_sound, to play the system sound "Success" or "Failure", resp. mixing it into the currently played media.
 - teufel_raumfeld.add_room, to add a room to an existing speaker group.
 - teufel_raumfeld.drop_room, to remove a room from a speaker group. Either from any or from a specific one only.
+- teufel_raumfeld.set_room_volume, to set the volume of a room without knowing its speaker group.
 
 See also: https://github.com/B5r1oJ0A9G/teufel_raumfeld/blob/master/custom_components/teufel_raumfeld/services.yaml
 
