@@ -71,7 +71,7 @@ sequence:
 mode: single
 ```
 
-The information for `media_content_id` can be grabbed from the log. The log-level of `teufel_raumfeld` has to be set to `debug`.
+The information for `media_content_id` can be grabbed from the log. The log-level of `teufel_raumfeld` has to be set to `debug`. Recent versions of ``teufel_raumfeld`` expose this information also via attributes of the corresponding ``media_player`` entity (See: https://github.com/B5r1oJ0A9G/teufel_raumfeld/discussions/10#discussioncomment-6516630).
 ```
 2021-05-26 23:56:09 DEBUG (MainThread) [custom_components.teufel_raumfeld] media_player.py->async_play_media: self._rooms=['Bathroom'], play_uri=dlna-playsingle://uuid%3A26cf0c06-7bef-4f45-9d1e-6f5e87b37c3a?sid=urn%3Aupnp-org%3AserviceId%3AContentDirectory&iid=0%2FRadioTime%2FLocalRadio%2FAllLocations%2Fl-r101217%2Fl-r100346%2Fl-r101414%2Fs-s96189
 ```
