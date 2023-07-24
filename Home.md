@@ -11,7 +11,7 @@ Welcome to the teufel_raumfeld wiki!
 
 # Some background about teufel_raumfeld
 - sensor entities are created for each physical speaker. Speaker entities do only expose related information and are not involved in media playing. E.g. "Speaker: Dining area".
-- media_player entities are created for all rooms and the at the time of configuration (or configuration reload) existing speaker groups. E.g. "Room: ['Living room'] and "Group: ['Living room', 'Kitchen']. Entities of unwanted speaker groups can be disabled and will then be ignored by ``teufel_raumfeld``.
+- media_player entities are created for all rooms and the at the time of configuration (or configuration reload) existing speaker groups. E.g. "Room: ['Living room']" and "Group: ['Living room', 'Kitchen']". Entities of unwanted speaker groups can be disabled and will then be ignored by ``teufel_raumfeld``.
 - The media_palyer entities support Home Assistant's announcement feature. See: [Media Player integration](https://www.home-assistant.io/integrations/media_player/).
 - No longer existing speaker group entities remain valid and turn to the state "off". Turning them on will lead to their recreation for use and if a snapshot exists it will be restored and played.
 - Turning off a speaker group during playback will cause creation of a snapshot of that group and removal of all rooms from the group.
