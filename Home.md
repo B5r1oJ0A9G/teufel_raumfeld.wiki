@@ -29,6 +29,10 @@ The integration connects to the host server of a Raumfeld Multiroom system. This
 
 After the configuration is completed, device entities are created for all speakers and media_player entities are created for all rooms and currently existing speaker groups.
 
+Configuration options like change step volume up/down or an an optionally fixed volume for announcements, can be globally configured in the frontend.
+
+![image](https://github.com/B5r1oJ0A9G/teufel_raumfeld/assets/1625487/601568ad-3170-4df1-acfb-8dea02c8cc7b)
+
 The general usage of a media_player entity is described in the documentation of the [Media Player integration](https://next.home-assistant.io/integrations/media_player/). It can also be used with compatible frontend cards like the [Media Control Card](https://www.home-assistant.io/lovelace/media-control/).
 
 # Debugging information
@@ -151,6 +155,8 @@ cards:
 ### Integration
 
 [[/images/screenshots/configuration_integration.png|configuration_integration.png]]
+
+![image](https://github.com/B5r1oJ0A9G/teufel_raumfeld/assets/1625487/30145e1a-7ad0-4f44-a0ef-758dd9fcd76b)
 
 ### Devices
 
