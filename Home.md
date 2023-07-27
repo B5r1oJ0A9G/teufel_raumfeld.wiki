@@ -156,8 +156,6 @@ cards:
 
 [[/images/screenshots/configuration_integration.png|configuration_integration.png]]
 
-![image](https://github.com/B5r1oJ0A9G/teufel_raumfeld/assets/1625487/30145e1a-7ad0-4f44-a0ef-758dd9fcd76b)
-
 ### Devices
 
 [[/images/screenshots/configuration_devices.png|configuration_devices.png]]
