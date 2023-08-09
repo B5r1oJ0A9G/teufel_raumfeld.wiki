@@ -120,7 +120,7 @@ mode: single
 
 ### Power state
 
-The Power state select entity can be used to put a room's speakers into automatic/manual standby mode or wake them up from standby mode. The naming scheme of the entity is: `select.room_or_group_name`.
+The Power state select entity can be used to put a room's speakers into automatic/manual standby mode or wake them up from standby mode. The naming scheme of the entity is: `select.room_name`.
 
 [[/images/screenshots/SelectPowerState.png|SelectPowerState.png]]
 
