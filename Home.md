@@ -13,6 +13,7 @@ Welcome to the teufel_raumfeld wiki!
 - sensor entities are created for each physical speaker. Speaker entities do only expose related information and are not involved in media playing. E.g. "Speaker: Dining area".
 - media_player entities are created for all rooms and the at the time of configuration (or configuration reload) existing speaker groups. E.g. "Room: ['Living room']" and "Group: ['Living room', 'Kitchen']". Entities of unwanted speaker groups can be disabled and will then be ignored by ``teufel_raumfeld``.
 - The media_palyer entities support Home Assistant's announcement feature. See: [Media Player integration](https://www.home-assistant.io/integrations/media_player/).
+- Select entities are created as well for all rooms.
 - No longer existing speaker group entities remain valid and turn to the state "off". Turning them on will lead to their recreation for use and if a snapshot exists it will be restored and played.
 - Turning off a speaker group will cause removal of all rooms from the group. If done during playback it will first create a snapshot of that group for later restore.
 - The volume step-up and step-down procedures apply different step sizes. See ``CHANGE_STEP_VOLUME_UP`` and ``CHANGE_STEP_VOLUME_DOWN`` in [const.py](https://github.com/B5r1oJ0A9G/teufel_raumfeld/blob/master/custom_components/teufel_raumfeld/const.py).
@@ -53,7 +54,7 @@ Activating the `debug` log level for `teufel_raumfeld` causes the same level is 
 - teufel_raumfeld.restore, restore the state of the last snapshot.
 - teufel_raumfeld.group, to create a new speaker group.
 - teufel_raumfeld.abs_volume_set, to the volume of all rooms in a speaker group to the same level.
-- teufel_raumfeld.set_power_state, to put speakers of a room into automatic/manual stand-by or to awaken them from stand-by.
+- ~teufel_raumfeld.set_power_state, to put speakers of a room into automatic/manual stand-by or to awaken them from stand-by.~ This service call has been removed and replaced by a [corresponding Selectors entity](#power-state).
 - teufel_raumfeld.play_sound, to play the system sound "Success" or "Failure", resp. mixing it into the currently played media.
 - teufel_raumfeld.add_room, to add a room to an existing speaker group.
 - teufel_raumfeld.drop_room, to remove a room from a speaker group. Either from any or from a specific one only.
@@ -114,6 +115,14 @@ sequence:
     entity_id: media_player.group_dining_kitchen_livingroom
 mode: single
 ```
+
+## Selectors
+
+### Power state
+
+The Power state select entity can be used to put a room's speakers into automatic/manual standby mode or wake them up from standby mode. The naming scheme of the entity is: `select.room_or_group_name`.
+
+[[/images/screenshots/SelectPowerState.png|SelectPowerState.png]]
 
 ## Media Player Card
 
