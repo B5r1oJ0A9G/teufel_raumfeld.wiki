@@ -115,6 +115,20 @@ sequence:
     entity_id: media_player.group_dining_kitchen_livingroom
 mode: single
 ```
+## Script to set power state
+
+Set the power sate of the room "Kitchen" to "on"
+
+```yml
+alias: Turn on kitchen
+sequence:
+  - service: select.select_option
+    data:
+      option: "on"
+    target:
+      entity_id: select.room_kitchen_powerstate
+mode: single
+```
 
 ## Selectors
 
