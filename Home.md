@@ -206,3 +206,22 @@ cards:
 
 [[/images/screenshots/media_player_media_browser.png|media_player_media_browser.png]]
 
+
+
+# Removal
+
+To remove the integration:
+
+1. In Home Assistant, go to **Settings → Devices & Services**.
+2. Find the **Teufel Raumfeld** integration card.
+3. Click the three-dot menu (⋮) and select **Delete**.
+4. Confirm the removal. All entities, devices, and service registrations for this integration will be removed.
+
+If you also want to remove the integration from HACS:
+
+1. Go to **HACS → Integrations**.
+2. Find **Teufel Raumfeld**.
+3. Click the three-dot menu (⋮) and select **Remove**.
+4. Restart Home Assistant to complete the removal.
+
+> **Note:** Removing the integration does not affect your Raumfeld speakers or their configuration. It only removes the Home Assistant connection to the Raumfeld system.
